@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- **已完成**　S09。31 项离线测试全部通过，正式源 0 个应用。矩阵与实跑结果见 [本地验收](./local-acceptance.md)
-- **下一步**　S10 等待确认仓库、首批应用与上线授权
-- **授权边界**　每阶段自查后将实现、测试和本进度文件一并提交本地 Git，连续执行到需要用户确认。远端发布及自动写回留待 S10 授权。
-- **待确认**　上线时核实仓库归属、可见性、正式源名称和标识、首批应用及其分发范围。前期可使用虚构样本，不阻塞 S01。
+- **已完成**　S01–S09 已验收。S10 已在公开仓库 mangataw/IPAs 的 main 分支发布空订阅，线上验证和预览成功后已启用 Actions 自动写回。
+- **下一步**　首次收录获准分发的真实应用时验证附件、归档与机器人提交，再记录两端设备的安装升级及历史下载结果。
+- **授权边界**　已授权公开空源首发、推送、线上验证和预览通过后的自动写回。阶段进度继续随 Git 提交维护。
+- **当前订阅**　[IPAs](https://raw.githubusercontent.com/mangataw/IPAs/main/apps.json)，源标识 `io.github.mangataw.ipas`，应用数 0。
 
 ## 新对话启动指令
 
@@ -34,7 +34,7 @@
 | S07 | 统一构建、预览、文档和历史 | S06 | 已完成 | 离线回归 26 项通过，见交接记录 |
 | S08 | Actions、并发和失败恢复 | S07 | 已完成 | 离线回归 27 项通过，见交接记录 |
 | S09 | 本地集成验收与审阅 | S08 | 已完成 | 离线回归 31 项通过，见交接记录 |
-| S10 | 远端发布与实机验收 | S09 和上线授权 | 待启动 | 等待确认远端、正式收录名单、分发范围及上线操作。R01–R03 待验 |
+| S10 | 远端发布与实机验收 | S09 和上线授权 | 待验收 | 空源已发布并启用自动写回。真实变更提交、IPA 校验和实机验收仍待首批应用及设备 |
 
 ## 执行和交接约定
 
@@ -103,3 +103,10 @@
 ### S09 本地验收
 
 31 项离线测试全部通过，正式源 0 个应用。矩阵与实跑结果见 [本地验收](./local-acceptance.md)。执行 python -m unittest discover -s tests -v，共 31 项通过。下一步为S10 等待确认仓库、首批应用与上线授权。
+
+### S10 · 公开空源首发
+
+- 已确认仓库归属及可见性，创建公开仓库后用 `git ls-remote origin` 核对远端为空，执行 `git push -u origin main`。首发提交为 `ee19aa1`，分支 API 返回 main 未受保护。
+- R01：首发提交的 [只读验证](https://github.com/mangataw/IPAs/actions/runs/51632786968) 和 [手动预览](https://github.com/mangataw/IPAs/actions/runs/51632809765) 成功。随后设置并回读仓库变量 IPAS_AUTOWRITE=true。[正式同步](https://github.com/mangataw/IPAs/actions/runs/51632930775) 成功，日志为 `Changes: none`。有实际差异时的机器人写回留待首次真实收录。
+- R02：匿名请求 [apps.json](https://raw.githubusercontent.com/mangataw/IPAs/main/apps.json) 返回 HTTP 200，标识正确，应用数为 0，SHA-256 与本地相同（`69016a1ac76aab2fe2d7ee9c71f78b6d675d9894f3be06826a05b920b514449a`）。本次为空源首发，真实 IPA 下载及摘要待验。
+- R03：SideStore 和 LiveContainer 的实机添加、安装、升级及历史下载仍待设备和可分发应用。
