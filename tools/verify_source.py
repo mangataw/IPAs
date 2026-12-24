@@ -19,12 +19,16 @@ def verify(doc):
             field(bundle, app, key)
         url(bundle, app, "iconURL")
         permissions = field(bundle, app, "appPermissions", dict)
-        field(bundle, permissions, "entitlements", list)
-        field(bundle, permissions, "privacy", dict)
+        entitlements = field(bundle, permissions, "entitlements", list)
+        privacy = field(bundle, permissions, "privacy", dict)
+        if not all(isinstance(v, str) for v in [*entitlements, *privacy.values()]):
+            raise ValueError(f"{bundle}: invalid permission declarations")
         versions = field(bundle, app, "versions", list)
         stable = [c["releases"] for c in app["releaseChannels"] if c["track"] == "stable"]
         if not versions or len(stable) != 1 or not stable[0] or stable[0][0] != versions[0]:
             raise ValueError(f"{bundle}: inconsistent default")
+        if any(v not in versions for v in stable[0]):
+            raise ValueError(f"{bundle}: stable release outside version history")
         for v in versions:
             datetime.fromisoformat(field(bundle, v, "date"))
             url(bundle, v, "downloadURL")

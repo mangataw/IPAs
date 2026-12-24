@@ -76,7 +76,9 @@ def ingest(root, app, client, address, *, release=None, asset=None, expected=Non
                 row.setdefault("action", action)
         atomic_write(directory / "app.json",json_bytes(locked))
         atomic_write(directory / "versions.json",json_bytes(rows))
-        if icon and rows[0]["sha256"] == record["sha256"] and action != "conflict":
+        from tools.versions import installable
+        available = installable(rows)
+        if icon and available and available[0]["sha256"] == record["sha256"] and action != "conflict":
             atomic_write(directory / "auto-icon.png",icon)
     return action
 

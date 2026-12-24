@@ -1,5 +1,5 @@
 from collections import defaultdict
-from urllib.parse import quote
+from datetime import date
 
 from tools.config import read
 
@@ -28,7 +28,6 @@ def documents(root, apps, source, feed):
             page.extend([f"## {title}", "", f"{link} · 最低系统 {row.get('minOSVersion','未知')} · {row['size']} 字节",
                          "", f"SHA-256：`{row['sha256']}`", "", row.get("notes",""), ""])
             month = row["firstSeen"][:7]
-            from datetime import date
             date.fromisoformat(month+"-01")
             action = {"upgrade":"升级","backfill":"历史补录","conflict":"冲突","review":"待确认"}.get(row.get("action"),"收录")
             months[month].append((row["firstSeen"],f"- {row['firstSeen'][:10]} {action} [{app['name']} {title}](../../apps/{key}/README.md)"))

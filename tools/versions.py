@@ -59,11 +59,11 @@ def merge(app, history, incoming):
     app = dict(app, bundleIdentifier=bundle)
     rows = [r.copy() for r in history]
     for old in rows:
-        if old["sha256"] == record["sha256"] and old["status"] == "available":
-            return app, rows, "duplicate"
-    for old in rows:
         if old["downloadURL"] == record["downloadURL"] and old["sha256"] != record["sha256"]:
             old["status"] = "replaced"
+    for old in rows:
+        if old["sha256"] == record["sha256"] and old["status"] == "available":
+            return app, rows, "duplicate" if rows == history else "replaced"
     if any((r["version"], r["build"]) == (record["version"], record["build"])
            and r["sha256"] != record["sha256"] for r in rows):
         record["status"] = "conflict"
@@ -82,7 +82,9 @@ def merge(app, history, incoming):
         rows.append(record)
         return app, rows, "review"
     for i, old in enumerate(rows):
-        if old["status"] != "available" or old["prerelease"] or rank(old) is None or key > rank(old):
+        if old["status"] != "available":
+            continue
+        if old["prerelease"] or rank(old) is None or key > rank(old):
             rows.insert(i, record)
             break
     else:

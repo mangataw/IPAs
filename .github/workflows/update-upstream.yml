@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
-    if: ${{ vars.IPAS_AUTOWRITE == 'true' && (github.event_name != 'push' || github.ref_name == github.event.repository.default_branch) }}
+    if: ${{ vars.IPAS_AUTOWRITE == 'true' || (github.event_name == 'workflow_dispatch' && inputs.preview) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

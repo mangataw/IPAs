@@ -3,6 +3,7 @@ import hashlib
 import plistlib
 import re
 from zipfile import ZipFile
+from xml.parsers.expat import ExpatError
 
 from tools.icons import extract_icon
 
@@ -16,7 +17,12 @@ def inspect_ipa(path):
                      if re.fullmatch(r"Payload/[^/\\]+\.app/Info\.plist", entry.filename)]
             if len(mains) != 1 or mains[0].file_size > 4_000_000:
                 raise ValueError("Expected one bounded main application Info.plist")
-            info = plistlib.loads(archive.read(mains[0]))
+            try:
+                info = plistlib.loads(archive.read(mains[0]))
+            except (ValueError, ExpatError) as exc:
+                raise ValueError("Invalid main application Info.plist") from exc
+            if not isinstance(info, dict):
+                raise ValueError("Main Info.plist must contain a dictionary")
             result = {"size": size, "sha256": digest}
             for key, output in (("CFBundleIdentifier", "bundleIdentifier"),
                                 ("CFBundleShortVersionString", "version"),
