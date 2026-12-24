@@ -1,0 +1,18 @@
+{
+  "id": "paper-clock",
+  "name": "纸钟",
+  "developer": "示例开发者",
+  "description": "虚构的离线测试应用",
+  "category": "utilities",
+  "openSource": false,
+  "enabled": true,
+  "syncEnabled": true,
+  "source": {
+    "type": "github",
+    "repository": "example/sample",
+    "assetPattern": "PaperClock-.*\\.ipa",
+    "tagPattern": "v.*",
+    "includePrereleases": false
+  },
+  "bundleIdentifier": "org.example.paper-clock"
+}

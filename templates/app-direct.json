@@ -1,0 +1,14 @@
+{
+  "id": "sample",
+  "name": "示例应用",
+  "developer": "示例开发者",
+  "description": "复制模板后填写应用简介。",
+  "category": "utilities",
+  "openSource": false,
+  "enabled": true,
+  "syncEnabled": true,
+  "source": {
+    "type": "direct",
+    "url": "https://example.invalid/releases/1.0/sample.ipa"
+  }
+}

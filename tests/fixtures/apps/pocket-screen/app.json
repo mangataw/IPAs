@@ -1,0 +1,15 @@
+{
+  "id": "pocket-screen",
+  "name": "袖珍屏幕",
+  "developer": "示例开发者",
+  "description": "虚构的离线测试应用",
+  "category": "media",
+  "openSource": false,
+  "enabled": true,
+  "syncEnabled": true,
+  "source": {
+    "type": "release",
+    "tagPrefix": "pocket-screen-v"
+  },
+  "bundleIdentifier": "org.example.pocket-screen"
+}

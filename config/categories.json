@@ -1,0 +1,12 @@
+[
+  {
+    "id": "utilities",
+    "name": "工具",
+    "identifier": "io.github.mangataw.ipas.utilities"
+  },
+  {
+    "id": "media",
+    "name": "媒体",
+    "identifier": "io.github.mangataw.ipas.media"
+  }
+]

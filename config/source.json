@@ -1,0 +1,9 @@
+{
+  "name": "IPAs",
+  "identifier": "io.github.mangataw.ipas",
+  "repository": "mangataw/IPAs",
+  "branch": "main",
+  "baseURL": "https://raw.githubusercontent.com/mangataw/IPAs/main",
+  "defaultIcon": "assets/default.png",
+  "categorySources": false
+}
