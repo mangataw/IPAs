@@ -71,6 +71,9 @@ def ingest(root, app, client, address, *, release=None, asset=None, expected=Non
                   prerelease=bool(release.get("prerelease")))
     locked, rows, action = preview(directory,record)
     if not dry_run and action != "duplicate":
+        for row in rows:
+            if row["sha256"] == record["sha256"]:
+                row.setdefault("action", action)
         atomic_write(directory / "app.json",json_bytes(locked))
         atomic_write(directory / "versions.json",json_bytes(rows))
         if icon and rows[0]["sha256"] == record["sha256"] and action != "conflict":
