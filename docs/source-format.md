@@ -16,6 +16,8 @@
 
 ## S04 输出字段
 
+直链导入前在当前分支配置中填写固定地址，然后运行 `python -m tools.import_release --direct APP_ID --dry-run`。移除预览参数即可归档。自维护发行使用 `--tag TAG` 代替 `--direct APP_ID`。构建前请在 app.json 补全真实 appPermissions。
+
 每个 Bundle ID 一个应用。源提供 name、identifier、sourceURL、apps。应用提供 name、bundleIdentifier、developerName、localizedDescription 和公开 HTTPS iconURL。两处版本列表及旧字段共用一次选版结果。版本字符串取自 CFBundleShortVersionString，构建号取自 CFBundleVersion，保留原始字符串。size 为 IPA 实际字节数，date 使用带时区的 ISO 8601 发布日期。内部记录的日期回退来源、SHA-256、附件身份和收录时间只写入归档。
 
 | 客户端及核对版本 | 读取入口及项目映射 |
