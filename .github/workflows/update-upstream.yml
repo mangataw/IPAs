@@ -1,0 +1,38 @@
+name: update-upstream
+on:
+  schedule:
+    - cron: '20 0,12 * * *'
+  workflow_dispatch:
+    inputs:
+      app:
+        description: '应用 ID（留空检查全部）'
+        type: string
+      force:
+        type: boolean
+      preview:
+        type: boolean
+permissions:
+  contents: write
+concurrency:
+  group: ipa-source-writer
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: ${{ vars.IPAS_AUTOWRITE == 'true' && (github.event_name != 'push' || github.ref_name == github.event.repository.default_branch) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate, collect and commit
+        env:
+          SYNC_MODE: update
+          SYNC_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          SYNC_APP: ${{ inputs.app }}
+          SYNC_FORCE: ${{ inputs.force }}
+          SYNC_PREVIEW: ${{ inputs.preview }}
+          SYNC_OFFLINE: ${{ inputs.offline }}
+        run: python -m tools.workflow
